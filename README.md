@@ -139,3 +139,24 @@ Main arguments:
 | `--mesh_path` | `None` | Required for `uniguide` |
 | `--infer_bonds` | `True` | Use RDKit to infer bonds from 3D coordinates |
 | `--sanitize_sdf` | `False` | Whether to sanitize the input SDF when reading it |
+
+## Code Provenance and Repository Organization
+
+This repository builds on the publicly released EDM
+(E(3) Equivariant Diffusion Model) codebase.
+
+The original EDM components are retained as the
+underlying diffusion framework, while the SKG-specific
+contributions include the implementation of external
+geometric guidance objectives and their integration
+into the sampling procedure.
+
+The main components relevant to this paper are:
+
+- `eval_analyze.py`: Main experimental evaluation.
+- `generate_from_sdf.py`: Molecular generation from
+  user-provided molecular structures.
+- `equivariant_diffusion/`: Diffusion model and
+  sampling implementation, including SKG guidance.
+- `utils.py`: Molecular sketch extraction and
+  related utilities.
